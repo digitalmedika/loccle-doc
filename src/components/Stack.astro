@@ -1,0 +1,99 @@
+---
+const traces = [
+ 'M308 223 116 325H20', 'M319 223 471 304H610', 'M341 229 461 165H525L628 111',
+ 'M281 230 155 163H90L-8 111', 'M290 205 154 277H74L-12 231',
+ 'M353 205 490 278H534L632 226', 'M315 196 512 91V65L568 35',
+ 'M295 201 147 122V93L29 30', 'M294 232 99 336H70L-12 380',
+ 'M299 210 119 210L15 265', 'M331 216H521L606 171',
+ 'M340 222 511 313V341L582 379','M307 219 192 280V311L59 382'
+];
+const nodes = [[116,325],[471,304],[525,165],[155,163],[74,277],[490,278],[512,91],[147,93],[192,311],[521,216],[119,210],[511,341]];
+const cross = [[175,59],[458,60],[567,199],[100,243],[423,332],[218,347],[557,114],[74,133],[343,35]];
+const wafer = 'M-138 -10 -20 -73Q0 -83 20 -73L138 -10Q157 0 138 10L20 73Q0 83 -20 73L-138 10Q-157 0 -138 -10Z';
+const edge = 'M-147.5 0Q-147.5 5 -138 10L-20 73Q0 83 20 73L138 10Q147.5 5 147.5 0V16Q147.5 21 138 26L20 89Q0 99 -20 89L-138 26Q-147.5 21 -147.5 16Z';
+---
+<svg class="stack" viewBox="0 0 620 390" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1=".3" x2="1" y2=".7">
+      <stop stop-color="#ad91ff"/><stop offset=".26" stop-color="#9568ff"/><stop offset=".68" stop-color="#7844ec"/><stop offset="1" stop-color="#a684ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x2=".26" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".5"/><stop offset=".62" stop-color="#cdbfff" stop-opacity="0"/><stop offset="1" stop-color="#f2ddff" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#dccfff"/><stop offset=".035" stop-color="#9571ff"/><stop offset=".26" stop-color="#6035e7"/><stop offset=".45" stop-color="#a57dff"/><stop offset=".49" stop-color="#e8dcff"/><stop offset=".54" stop-color="#7946fa"/><stop offset=".88" stop-color="#5723db"/><stop offset="1" stop-color="#c6abff"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#7350ed" stop-opacity=".57"/><stop offset=".05" stop-color="#301c6c"/><stop offset=".32" stop-color="#261c4f"/><stop offset=".47" stop-color="#49308d"/><stop offset=".5" stop-color="#8355fc"/><stop offset=".54" stop-color="#332265"/><stop offset=".83" stop-color="#170f3c"/><stop offset="1" stop-color="#6342ba"/>
+    </linearGradient>
+    <radialGradient id="inner"><stop stop-color="#986aff"/><stop offset=".52" stop-color="#5a30da" stop-opacity=".8"/><stop offset="1" stop-color="#19162f" stop-opacity=".86"/></radialGradient>
+    <radialGradient id="aura"><stop stop-color="#7e49ff" stop-opacity=".46"/><stop offset=".5" stop-color="#622ff6" stop-opacity=".14"/><stop offset="1" stop-color="#6041e6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fade"><stop offset=".25" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="vignette"><ellipse cx="323" cy="199" rx="324" ry="198" fill="url(#fade)"/></mask>
+    <pattern id="matrix" height="17" width="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#9482d4" opacity=".55"/></pattern>
+    <pattern id="mesh" width="32" height="17" patternUnits="userSpaceOnUse">
+      <path d="M0 0 32 17M32 0 0 17" stroke="#d2ceff" stroke-opacity=".24" stroke-width=".6"/>
+    </pattern>
+    <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feGaussianBlur stdDeviation="14"/></filter>
+    <g id="plate">
+      <path d={edge} fill="url(#glass)" stroke="#9573ff" stroke-width="1.1"/>
+      <path d={wafer} fill="url(#inner)" stroke="#ab8cff" stroke-width="1.5"/>
+      <path d={wafer} fill="url(#mesh)"/>
+      <path d={wafer} transform="scale(.92)" stroke="#a38cff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M-146 4 -137 11 -20 74Q0 84 20 74L138 11" stroke="#b4a0ff" stroke-width="2" filter="url(#bloom)"/>
+      <path d="m-119 27 30 16m-25-13 4 2m4 2 4 2m4 2 4 2" stroke="#c4b4ff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-144 21 -18 89Q0 98 18 89L144 21" stroke="#9165ff" stroke-width="1"/>
+    </g>
+  </defs>
+  <ellipse cx="322" cy="200" rx="274" ry="191" fill="url(#aura)"/>
+  <g mask="url(#vignette)">
+    <path fill="url(#matrix)" d="M0 0h620v390H0z"/>
+    <g stroke="#8061dd" stroke-opacity=".68" stroke-width="1">
+      {traces.map(d => <path d={d}/>)}
+      {traces.filter((_,i) => i % 2 === 0).map(d => <path d={d} transform="translate(0 8)" opacity=".44"/>)}
+    </g>
+    {traces.map((d,i) => <path class="signal" d={d} pathLength="100" stroke="#c1b5ff" stroke-width="1.8" style={`animation-delay:-${i*1.72}s`}/>)}
+  </g>
+  {nodes.map(([x,y], i) => <g transform={`translate(${x} ${y})`} class="star" style={`animation-delay:-${i*.78}s`}>
+    <circle r="6" filter="url(#bloom)" fill="#8a61ff"/><circle r={i%3===0?3:2} fill="#ac90ff"/><circle r="1.2" fill="white"/>
+  </g>)}
+  {cross.map(([x,y]) => <path d={`M${x-4} ${y}h8m-4-4v8`} stroke="#a88aff" stroke-opacity=".7" stroke-width="1.2"/>)}
+  <g transform="translate(316 0)">
+    <path d={wafer} transform="translate(0 255) scale(1.14)" stroke="#8d6aff" stroke-opacity=".46" stroke-dasharray="4 5"/>
+    <path d={wafer} fill="#6222f5" opacity=".56" transform="translate(0 254)" filter="url(#shadow)"/>
+    <use href="#plate" y="233"/>
+    <g stroke="#b198ff" stroke-dasharray="3 5" opacity=".75">
+      <path d="M-147 94V269M147 95V269M0 185V337M-73 152V282M73 152V282"/>
+    </g>
+    <g class="mid-plate">
+      <path d={wafer} fill="#9865ff" filter="url(#shadow)" transform="translate(0 202) scale(.87)"/>
+      <use href="#plate" y="180"/>
+    </g>
+    <g class="top-plate">
+      <g transform="translate(0 121)">
+        <path d={wafer} fill="#9a6eff" filter="url(#shadow)" transform="translate(0 30)"/>
+        <path d={wafer} transform="translate(0 17)" stroke="#c198ff" stroke-width="4" filter="url(#bloom)"/>
+        <path d={edge} fill="url(#rim)" stroke="#cebbff" stroke-width="1.2"/>
+        <path d={wafer} fill="url(#top)" stroke="#f2eaff" stroke-width="1.8"/>
+        <path d={wafer} fill="url(#shine)"/>
+        <path d={wafer} transform="scale(.95)" stroke="white" stroke-opacity=".36"/>
+        <path d={wafer} fill="url(#mesh)" opacity=".28"/>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -1) scale(1 .74)" stroke-width="11">
+          <path d="M-33 -24-66 0-33 24M33 -24 66 0 33 24M15 -38-15 38" transform="translate(0 5)" stroke="#5e2fd2" opacity=".6"/>
+          <path d="M-33 -24-66 0-33 24M33 -24 66 0 33 24M15 -38-15 38" stroke="white"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+<style>
+  .stack {display:block;width:100%;overflow:visible}
+  .signal{stroke-dasharray:5 99;animation:signal 5s linear infinite}
+  .top-plate{animation:float 5.4s ease-in-out infinite}
+  .mid-plate{animation:float 5.4s -.6s ease-in-out infinite;--rise:-4px}
+  .star{animation:twinkle 4.2s ease-in-out infinite}
+  @keyframes signal{to{stroke-dashoffset:-104}}
+  @keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(var(--rise,-10px))}}
+  @keyframes twinkle{0%,100%{opacity:.38}50%{opacity:1}}
+</style>
