@@ -1,0 +1,124 @@
+---
+import { ChevronRight, ChevronDown, House, Copy, Menu, X, Search, Sun, Moon, ExternalLink, List, Check, Package } from '@lucide/astro';
+import Github from '../components/Github.astro';
+import Home from '../components/Home.astro';
+import { pages, groups, repo } from '../lib/navigation';
+import '../styles/site.css';
+
+export function getStaticPaths() {
+  return pages.map((page,index) => ({ params: { slug: page.slug || undefined }, props: { index } }));
+}
+const { index } = Astro.props;
+const page = pages[index];
+const { title, description, label, group, doc } = page;
+const { Content } = doc;
+const headings = doc.getHeadings().filter(h => h.depth === 2);
+const isHome = !index;
+const seoTitle = isHome ? 'Loccle Docs – Rust AI Agent SDK & CLI' : title + ' | Loccle Docs';
+const canonical = new URL(page.href, Astro.site);
+const links = [{name: 'Documentation', path: '/',active: group !== 'Reference'}, {name:'API Reference', path:'/reference/api/',active:group === 'Reference'}];
+const schema = {
+  '@context': 'https://schema.org', '@type': isHome ? 'WebSite' : 'TechArticle',
+  name: title, headline: seoTitle, description, url: canonical, inLanguage: 'en',
+  author: { '@type':'Organization', name:'Loccle', url:repo },
+  ...(isHome ? {} : { isPartOf: { '@type':'WebSite', name:'Loccle Docs', url:Astro.site } })
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{seoTitle}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" type="image/svg+xml" href="/loccle.svg"/>
+  <link rel="sitemap" href="/sitemap-index.xml"/>
+  <meta property="og:site_name" content="Loccle Docs"/>
+  <meta property="og:title" content={seoTitle}/>
+  <meta property="og:type" content={isHome ? 'website' : 'article'}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={new URL('/social.png', Astro.site)}/>
+  <meta property="og:image:alt" content="Loccle Docs — Rust SDK and CLI for AI agents"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}/>
+  <script is:inline>try { if(localStorage.getItem('loccle-theme')==='light') document.documentElement.dataset.theme='light'; } catch {}</script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header>
+  <div class="topbar">
+    <button id="menu" class="icon-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><Menu size={22}/></button>
+    <a href="/" class="brand"><img src="/loccle.svg" alt="" width="36" height="36"/>Loccle</a>
+    <button class="search-open" aria-label="Search documentation"><Search size={17}/><span>Search docs...</span><kbd>Ctrl K</kbd></button>
+    <nav class="toplinks" aria-label="Main">
+      {links.map(link => <a href={link.path} class:list={{active:link.active}}>{link.name}</a>)}
+    </nav>
+    <div class="utilities">
+      <a class="icon-btn" href={repo} aria-label="Loccle on GitHub" title="GitHub"><Github/></a>
+      <button class="icon-btn" id="theme" aria-label="Switch to light mode" title="Toggle theme"><Sun class="sun" size={20}/><Moon class="moon" size={20}/></button>
+    </div>
+  </div>
+</header>
+<div class="frame">
+  <div id="scrim"></div>
+  <aside id="sidebar" aria-label="Documentation">
+    <div class="drawer-top">Navigation<button class="icon-btn" id="drawer-close" aria-label="Close navigation"><X size={20}/></button></div>
+    <nav aria-label="Guides">
+      {groups.map(section => (
+        <details open>
+          <summary>{section.name}<ChevronDown size={15}/></summary>
+          {section.pages.map(({href, label, icon:Icon}) => (
+            <a href={href} aria-current={page.href === href ? 'page' : undefined}><Icon size={17}/>{label}</a>
+          ))}
+        </details>
+      ))}
+      <div class="resources">
+        <a href="https://crates.io/crates/loccle"><Package size={17}/>crates.io<ExternalLink size={14}/></a>
+        <a href={repo + '-cli'}><Github size={17}/>CLI repository<ExternalLink size={14}/></a>
+      </div>
+    </nav>
+  </aside>
+  <main id="content">
+    <div class="context">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/" aria-label="Home"><House size={16}/></a><ChevronRight size={13}/>
+        <a href={groups.find(g=>g.name===group)!.pages[0].href}>{group}</a><ChevronRight size={13}/><span>{label}</span>
+      </nav>
+      <button class="copy page-copy" aria-label="Copy page as Markdown" title="Copy page as Markdown" data-page={'# ' + title + '\n\n' + doc.rawContent().trim()}><Copy size={15}/>Copy page</button>
+    </div>
+    {isHome ? <Home/> : (
+      <div class="reader">
+        <article>
+          <h1>{title}</h1>
+          <p class="lead">{description}</p>
+          <details class="mobile-toc"><summary><List size={17}/>On this page<ChevronDown size={16}/></summary>
+            {headings.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+          </details>
+          <div class="prose"><Content/></div>
+          <nav aria-label="Adjacent guides" class="pager">
+          {[pages[index-1],pages[index+1]].map((p,i)=>p && <a href={p.href}><small>{i ? 'Next' : 'Previous'}</small>{p.label}</a>)}
+          </nav>
+        </article>
+        <nav class="toc" aria-label="On this page">
+          <strong><List size={16}/>On this page</strong>
+          {headings.map(h => <a href={'#' + h.slug}>{h.text}</a>)}
+        </nav>
+      </div>
+    )}
+    <footer><span>Loccle Docs</span><a href="https://crates.io/crates/loccle">crates.io</a><a href={repo}>SDK GitHub</a><a href={repo + '-cli'}>CLI GitHub</a></footer>
+  </main>
+</div>
+<dialog id="search" aria-label="Search documentation">
+  <div class="search-line"><Search size={21}/><input type="search" autocomplete="off" placeholder="Search documentation..." aria-label="Search documentation" autofocus/><button class="icon-btn" aria-label="Close search"><X size={19}/></button></div>
+  <div id="matches" aria-live="polite"></div>
+  <div class="hints"><kbd>↑ ↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+</dialog>
+<template id="copy-template"><button class="icon-btn copy" aria-label="Copy code" title="Copy code"><Copy size={16}/></button></template>
+<div id="toast" role="status"><Check size={16}/><span></span></div>
+<script src="../lib/client.ts"></script>
+</body>
+</html>

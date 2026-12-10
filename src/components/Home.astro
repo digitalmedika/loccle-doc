@@ -1,0 +1,54 @@
+---
+import { Box, Terminal, Rocket, Download, ChevronRight, Braces, SquareTerminal, Copy } from '@lucide/astro';
+import { Code } from 'astro:components';
+import Stack from './Stack.astro';
+import { pages, repo } from '../lib/navigation';
+
+const cards = [
+  { title: 'Loccle SDK', icon: Box, version: 'v0.1.1', url: 'https://crates.io/crates/loccle', resource: 'View loccle on crates.io', href: '/sdk/agent/', action: 'Explore SDK', description: 'Build custom AI agents in Rust with streaming, tools, and persistent sessions.' },
+  { title: 'Loccle CLI', icon: Terminal, version: 'v0.1.0', url: repo + '-cli/releases', resource: 'View CLI releases', href: '/cli/usage/', action: 'Explore CLI', description: 'Explore your codebase, edit files, and run commands from your terminal.' },
+];
+const quick = pages.find(p => p.slug === 'quickstart')!.doc.rawContent();
+const rust = quick.split('```rust\n')[1].split('```')[0].trim();
+const cli = '# Explore your project in read-only mode\nloccle --mode plan "Explain this project"\n\n# Review each file edit and shell command\nloccle --mode safe';
+---
+<section class="hero">
+  <div class="art"><Stack /></div>
+  <div class="hero-copy">
+    <h1>Loccle <span>Docs</span></h1>
+    <p>Build AI agents in Rust with the Loccle SDK or run them directly in your terminal with the CLI.</p>
+    <div class="hero-actions" id="get-started">
+      <a class="button primary" href="/quickstart/"><Rocket size={17}/>Quickstart</a>
+      <a class="button secondary" href="/installation/"><Download size={17}/>Installation</a>
+    </div>
+  </div>
+</section>
+<section class="cards" aria-label="Choose your workflow">
+  {cards.map(({title,icon:Icon,version,url,resource,href,action,description}) => (
+    <div class="product" id={title === 'Loccle SDK' ? 'loccle-sdk' : 'loccle-cli'}>
+      <div class="card-head">
+        <div class="badge"><Icon size={24} /></div>
+        <h2>{title}</h2>
+        <a class="version" href={url} title={resource} aria-label={resource + ' ' + version}>{version}</a>
+      </div>
+      <p>{description}</p>
+      <a class="card-link" href={href}>{action}<ChevronRight size={16}/></a>
+    </div>
+  ))}
+</section>
+<section class="examples" aria-labelledby="example-title">
+  <h2 id="example-title">Quick example</h2>
+  <div class="example-box">
+    <div class="tabbar">
+      <div role="tablist" aria-label="Example language">
+        <button role="tab" id="tab-rust" aria-selected="true" aria-controls="rust-example"><Braces size={16}/>Rust SDK</button>
+        <button role="tab" id="tab-cli" aria-selected="false" aria-controls="cli-example" tabindex="-1"><SquareTerminal size={16}/>CLI</button>
+      </div>
+      <span class="filename">src/main.rs</span>
+      <button class="icon-btn copy" aria-label="Copy code" title="Copy code"><Copy size={16}/></button>
+    </div>
+    <div role="tabpanel" id="rust-example" aria-labelledby="tab-rust"><Code lang="rust" code={rust} theme="github-dark" /></div>
+    <div role="tabpanel" id="cli-example" aria-labelledby="tab-cli" hidden><Code lang="bash" code={cli} theme="github-dark" /></div>
+  </div>
+  <p class="example-help">See the <a href="/quickstart/">quickstart</a> for dependencies and provider credentials.</p>
+</section>

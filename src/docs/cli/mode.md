@@ -4,14 +4,16 @@ description: Choose when an interactive agent can read code, edit files, and run
 ---
 ## Compare modes
 
-| Mode | Read and search | Edit files | Run commands |
+| Mode | Read | Edit | Shell |
 | --- | --- | --- | --- |
-| **PLAN** | Automatic | Disabled | Disabled |
-| **SAFE** | Automatic | Ask | Ask |
-| **VIBE** | Automatic | Automatic | Ask |
-| **AUTO** | Automatic | Automatic | Automatic |
+| **PLAN** | Auto | Off | Off |
+| **SAFE** | Auto | Ask | Ask |
+| **VIBE** | Auto | Auto | Ask |
+| **AUTO** | Auto | Auto | Auto |
 
-**AUTO is the default.** Choose PLAN for exploration and SAFE to review proposed changes. PLAN can still read files and retrieve web content.
+**AUTO is the default.** Auto approves the action immediately. Ask prompts you for approval. Off disables the action.
+
+Choose PLAN for exploration and SAFE to review proposed changes. PLAN can still read files and retrieve web content.
 
 ## Switch modes
 
