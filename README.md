@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run check` for Astro and TypeScript diagnostics. The docs build does not require a Rust toolchain, neighboring repositories, or API keys.
+Run `npm run verify` to check types, build the static site, and validate internal links, search destinations, and SEO metadata. Use `npm run check` for Astro and TypeScript diagnostics alone. The docs build does not require a Rust toolchain, neighboring repositories, or API keys.
 
 ## Content
 
