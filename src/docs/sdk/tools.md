@@ -61,5 +61,6 @@ Add the model configuration before calling `Agent::new(config)`. To let `read_fi
 | `skills` | Discover and load instructions from SKILL.md. |
 | `ask_question` | Ask the user a multiple-choice question through an application callback. |
 | `submit_and_exit` | Signal explicit task completion. |
+| [`spawn_agent`](/sdk/spawn-agent/) | Delegate one task to a separate agent and wait for its result (source tree). |
 
 > The working directory `cwd` does not isolate the process. Use process isolation and [tool policies](/sdk/hooks/#tool-policies) to restrict access. To attach tools from external Model Context Protocol servers, see [MCP servers](/sdk/mcp/).

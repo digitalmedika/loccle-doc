@@ -41,6 +41,7 @@ The `loccle::core` module requires the default `core` feature.
 | `SessionStore::fork_session` | Copy conversation history to a new ID. |
 | `checkpoint_hooks` | Capture turn-level Git checkpoints. |
 | `SqliteSessionPersistence` | Store session records with the optional `sqlite` feature. |
+| [`spawn_agent_tool`, `SpawnAgentOptions`](/sdk/spawn-agent/) | Delegate tasks to one-shot sub-agents (source tree). |
 | `InMemoryMcpManager`, `create_mcp_tools` | Manage MCP server connections and expose MCP tools to an agent. |
 | `load_mcp_tools`, `load_mcp_tools_from_settings_file` | Load enabled MCP servers in parallel from code or `mcp_settings.json`. |
 | `mcp_plugin`, `McpAppsRuntime` | Lazily register MCP tools as a plugin and handle MCP Apps UI bindings. |
