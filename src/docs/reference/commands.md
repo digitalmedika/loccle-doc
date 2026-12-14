@@ -9,6 +9,9 @@ loccle --help
 loccle --version
 loccle --mode plan "Describe this workspace"
 loccle --mode plan run "List the test modules"
+loccle schedule create "Health check" --cron "0 */6 * * *" --prompt "Run tests" --workspace .
+loccle schedule list
+loccle schedule daemon
 ```
 
 | Flag | Purpose |

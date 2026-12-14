@@ -12,10 +12,12 @@ import {
   Plug,
   Workflow,
   Database,
+  CalendarClock,
   SquareTerminal,
   SlidersHorizontal,
   ShieldCheck,
   Clock3,
+  Timer,
   Command,
   Braces,
   LifeBuoy,
@@ -60,6 +62,7 @@ export const groups = [
       page('sdk/mcp', 'MCP servers', Plug),
       page('sdk/hooks', 'Hooks & plugins', Workflow),
       page('sdk/sessions', 'Sessions & storage', Database),
+      page('sdk/automation', 'Automation & scheduler', CalendarClock),
     ],
   },
   {
@@ -70,6 +73,7 @@ export const groups = [
       page('cli/mode', 'Modes & permissions', ShieldCheck),
       page('cli/history', 'History & checkpoints', Clock3),
       page('cli/headless', 'Headless mode', Terminal),
+      page('cli/schedule', 'Scheduled runs', Timer),
     ],
   },
   {

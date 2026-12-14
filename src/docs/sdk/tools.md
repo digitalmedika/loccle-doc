@@ -62,5 +62,6 @@ Add the model configuration before calling `Agent::new(config)`. To let `read_fi
 | `ask_question` | Ask the user a multiple-choice question through an application callback. |
 | `submit_and_exit` | Signal explicit task completion. |
 | [`spawn_agent`](/sdk/spawn-agent/) | Delegate one task to a separate agent and wait for its result (source tree). |
+| [`scheduled_task`](/sdk/automation/#programmatic-schedules-and-scheduled_task) | Create, update, pause, resume, delete, or trigger scheduled automation tasks. |
 
 > The working directory `cwd` does not isolate the process. Use process isolation and [tool policies](/sdk/hooks/#tool-policies) to restrict access. To attach tools from external Model Context Protocol servers, see [MCP servers](/sdk/mcp/).

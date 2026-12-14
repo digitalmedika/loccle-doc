@@ -45,6 +45,10 @@ The `loccle::core` module requires the default `core` feature.
 | `InMemoryMcpManager`, `create_mcp_tools` | Manage MCP server connections and expose MCP tools to an agent. |
 | `load_mcp_tools`, `load_mcp_tools_from_settings_file` | Load enabled MCP servers in parallel from code or `mcp_settings.json`. |
 | `mcp_plugin`, `McpAppsRuntime` | Lazily register MCP tools as a plugin and handle MCP Apps UI bindings. |
+| [`LoccleCore`, `AutomationController`](/sdk/automation/) | Start file-based, cron-scheduled, and event-driven automation workflows. |
+| `CronService`, `CronRunner`, `CronEventIngress` | Orchestrate spec reconciliation, cron scheduling, durable event intake, and headless execution. |
+| `ScheduleService`, `scheduled_task_tool` | Manage programmatic schedules and expose the opt-in `scheduled_task` host tool. |
+| `FileCronStore`, `SqliteCronStore` | Persist automation specs, runs, leases, and event logs (`SqliteCronStore` requires `sqlite`). |
 
 ## Examples
 
@@ -56,4 +60,5 @@ cargo run --example tools
 cargo run --example hooks_and_plugins
 cargo run --example robustness_and_steering
 MCP_SETTINGS_PATH=./mcp_settings.json cargo run --example mcp
+cargo run --example automation_scheduler
 ```
