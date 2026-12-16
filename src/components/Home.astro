@@ -1,12 +1,13 @@
 ---
-import { Box, Terminal, Rocket, Download, ChevronRight, Braces, SquareTerminal, Copy } from '@lucide/astro';
+import { Box, Terminal, Monitor, Rocket, Download, ChevronRight, Braces, SquareTerminal, Copy } from '@lucide/astro';
 import { Code } from 'astro:components';
 import Stack from './Stack.astro';
 import { pages, repo } from '../lib/navigation';
 
 const cards = [
-  { title: 'Loccle SDK', icon: Box, version: 'v0.1.1', url: 'https://crates.io/crates/loccle', resource: 'View loccle on crates.io', href: '/sdk/agent/', action: 'Explore SDK', description: 'Build custom AI agents in Rust with streaming, tools, and persistent sessions.' },
-  { title: 'Loccle CLI', icon: Terminal, version: 'v0.1.0', url: repo + '-cli/releases', resource: 'View CLI releases', href: '/cli/usage/', action: 'Explore CLI', description: 'Explore your codebase, edit files, and run commands from your terminal.' },
+  { id: 'loccle-sdk', title: 'Loccle SDK', icon: Box, version: 'v0.1.1', url: 'https://crates.io/crates/loccle', resource: 'View loccle on crates.io', href: '/sdk/agent/', action: 'Explore SDK', description: 'Build custom AI agents in Rust with streaming, tools, and persistent sessions.' },
+  { id: 'loccle-cli', title: 'Loccle CLI', icon: Terminal, version: 'v0.1.0', url: repo + '-cli/releases', resource: 'View CLI releases', href: '/cli/usage/', action: 'Explore CLI', description: 'Explore your codebase, edit files, and run commands from your terminal.' },
+  { id: 'loccle-desktop', title: 'Loccle Desktop', icon: Monitor, version: 'v0.1.0', url: repo + '-desktop/releases', resource: 'View Desktop releases', href: '/installation/#loccle-desktop', action: 'Install Desktop', description: 'Chat, edit images, work with Office files, render motion clips, and code in a native Rust app.' },
 ];
 const quick = pages.find(p => p.slug === 'quickstart')!.doc.rawContent();
 const rust = quick.split('```rust\n')[1].split('```')[0].trim();
@@ -16,7 +17,7 @@ const cli = '# Explore your project in read-only mode\nloccle --mode plan "Expla
   <div class="art"><Stack /></div>
   <div class="hero-copy">
     <h1>Loccle <span>Docs</span></h1>
-    <p>Build AI agents in Rust with the Loccle SDK or run them directly in your terminal with the CLI.</p>
+    <p>Build AI agents in Rust with the Loccle SDK, run them in your terminal with the CLI, or use the native Desktop app.</p>
     <div class="hero-actions" id="get-started">
       <a class="button primary" href="/quickstart/"><Rocket size={17}/>Quickstart</a>
       <a class="button secondary" href="/installation/"><Download size={17}/>Installation</a>
@@ -24,8 +25,8 @@ const cli = '# Explore your project in read-only mode\nloccle --mode plan "Expla
   </div>
 </section>
 <section class="cards" aria-label="Choose your workflow">
-  {cards.map(({title,icon:Icon,version,url,resource,href,action,description}) => (
-    <div class="product" id={title === 'Loccle SDK' ? 'loccle-sdk' : 'loccle-cli'}>
+  {cards.map(({id,title,icon:Icon,version,url,resource,href,action,description}) => (
+    <div class="product" id={id}>
       <div class="card-head">
         <div class="badge"><Icon size={24} /></div>
         <h2>{title}</h2>

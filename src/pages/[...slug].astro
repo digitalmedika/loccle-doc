@@ -14,7 +14,7 @@ const { title, description, label, group, doc } = page;
 const { Content } = doc;
 const headings = doc.getHeadings().filter(h => h.depth === 2);
 const isHome = !index;
-const seoTitle = isHome ? 'Loccle Docs – Rust AI Agent SDK & CLI' : title + ' | Loccle Docs';
+const seoTitle = isHome ? 'Loccle Docs – Rust AI Agent SDK, CLI & Desktop' : title + ' | Loccle Docs';
 const canonical = new URL(page.href, Astro.site);
 const links = [{name: 'Documentation', path: '/',active: group !== 'Reference'}, {name:'API Reference', path:'/reference/api/',active:group === 'Reference'}];
 const schema = {
@@ -40,7 +40,7 @@ const schema = {
   <meta property="og:url" content={canonical}/>
   <meta property="og:description" content={description}/>
   <meta property="og:image" content={new URL('/social.png', Astro.site)}/>
-  <meta property="og:image:alt" content="Loccle Docs — Rust SDK and CLI for AI agents"/>
+  <meta property="og:image:alt" content="Loccle Docs — Rust SDK, CLI, and Desktop for AI agents"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -79,6 +79,7 @@ const schema = {
       <div class="resources">
         <a href="https://crates.io/crates/loccle"><Package size={17}/>crates.io<ExternalLink size={14}/></a>
         <a href={repo + '-cli'}><Github size={17}/>CLI repository<ExternalLink size={14}/></a>
+        <a href={repo + '-desktop'}><Github size={17}/>Desktop repository<ExternalLink size={14}/></a>
       </div>
     </nav>
   </aside>
@@ -109,7 +110,7 @@ const schema = {
         </nav>
       </div>
     )}
-    <footer><span>Loccle Docs</span><a href="https://crates.io/crates/loccle">crates.io</a><a href={repo}>SDK GitHub</a><a href={repo + '-cli'}>CLI GitHub</a></footer>
+    <footer><span>Loccle Docs</span><a href="https://crates.io/crates/loccle">crates.io</a><a href={repo}>SDK GitHub</a><a href={repo + '-cli'}>CLI GitHub</a><a href={repo + '-desktop'}>Desktop GitHub</a></footer>
   </main>
 </div>
 <dialog id="search" aria-label="Search documentation">

@@ -32,6 +32,8 @@
   --tint: #251f39;
   --cli: #62d9ce;
   --cli-bg: #122c2b;
+  --desktop: #72b6ff;
+  --desktop-bg: #15253d;
   --header: 70px;
   --rail: clamp(250px, 20vw, 294px);
   --gap: clamp(38px, 5.1vw, 88px);
@@ -53,6 +55,8 @@
   --tint: #ede7ff;
   --cli: #007b72;
   --cli-bg: #ddf6f0;
+  --desktop: #1b65b8;
+  --desktop-bg: #e3f0ff;
 }
 * {
   box-sizing: border-box;
@@ -475,13 +479,15 @@ main {
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .product {
   --tone: var(--accent);
   --wash: var(--tint);
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: 15px;
   padding: 25px 26px 22px;
   border: 1px solid var(--line);
@@ -495,6 +501,10 @@ main {
 .product:nth-child(2) {
   --tone: var(--cli);
   --wash: var(--cli-bg);
+}
+.product:nth-child(3) {
+  --tone: var(--desktop);
+  --wash: var(--desktop-bg);
 }
 .product:hover {
   border-color: color-mix(in srgb, var(--tone) 63%, var(--line));
@@ -546,6 +556,7 @@ main {
   font-weight: 580;
   color: var(--tone);
   width: fit-content;
+  margin-top: auto;
 }
 .card-link:after {
   content: '';
@@ -995,7 +1006,11 @@ dialog::backdrop {
     padding: 18px;
   }
   .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
+  }
+  .product:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .badge {
     width: 37px;
@@ -1233,6 +1248,9 @@ dialog::backdrop {
   .cards {
     grid-template-columns: 1fr;
     gap: 15px;
+  }
+  .product:last-child:nth-child(odd) {
+    grid-column: auto;
   }
   .card-head {
     gap: 12px;

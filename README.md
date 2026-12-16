@@ -1,6 +1,6 @@
 # Loccle Docs
 
-English documentation for the [Loccle Rust SDK](https://crates.io/crates/loccle) and [Loccle CLI](https://github.com/digitalmedika/loccle-cli). Astro generates static HTML, a search index, a sitemap, and a robots file. Fonts and illustrations are served locally.
+English documentation for the [Loccle Rust SDK](https://crates.io/crates/loccle), [Loccle CLI](https://github.com/digitalmedika/loccle-cli), and [Loccle Desktop](https://github.com/digitalmedika/loccle-desktop). Astro generates static HTML, a search index, a sitemap, and a robots file. Fonts and illustrations are served locally.
 
 ## Development
 

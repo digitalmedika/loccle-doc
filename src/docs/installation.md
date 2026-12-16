@@ -1,8 +1,8 @@
 ---
 title: Installation
-description: Add Loccle to a Rust project with Cargo or install the standalone CLI on Linux.
+description: Add Loccle to a Rust project with Cargo, install the standalone CLI on Linux, or install Loccle Desktop on Linux and Windows.
 ---
-Choose the setup that matches your workflow. The prebuilt CLI runs without a Rust toolchain.
+Choose the setup that matches your workflow. The prebuilt CLI and Desktop releases run without a Rust toolchain.
 
 ## Rust SDK
 
@@ -65,4 +65,49 @@ cargo install --path .
 loccle --version
 ```
 
-The helper downloads the native OpenTUI library for static linking. Once installed, [configure credentials and send your first prompt](/quickstart/).
+The helper downloads the native OpenTUI library for static linking.
+
+## Loccle Desktop
+
+Prebuilt Desktop archives are published on the [latest Desktop release](https://github.com/digitalmedika/loccle-desktop/releases/latest) for **Linux x86_64** (`.tar.gz`) and **Windows x64** (portable `.zip`), each with a `.sha256` checksum. Local image editing, Office (`.xlsx`, `.docx`, `.pptx`), and Motion (MP4/GIF) run natively in the binary without Python, LibreOffice, or FFmpeg. Git is optional and only needed for Coding checkpoints.
+
+### Linux
+
+Download `loccle-desktop-<version>-linux-x86_64.tar.gz` and its `.sha256` checksum from the [latest Desktop release](https://github.com/digitalmedika/loccle-desktop/releases/latest). Verify the archive, extract it, and inspect `install.sh` before running it.
+
+```bash
+sha256sum -c loccle-desktop-0.1.0-linux-x86_64.tar.gz.sha256
+tar -xzf loccle-desktop-0.1.0-linux-x86_64.tar.gz
+cd loccle-desktop-0.1.0-linux-x86_64
+less install.sh
+./install.sh
+```
+
+The installer places `loccle-desktop`, the `.desktop` launcher, and the application icon under `~/.local` without `sudo` (set `PREFIX=/your/prefix ./install.sh` to install elsewhere), then runs `loccle-desktop --check-deps`. If your shell cannot find `loccle-desktop`, add `~/.local/bin` to your `PATH`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+loccle-desktop --version
+```
+
+Launch **Loccle** from your application menu or run `loccle-desktop` in a terminal. To remove the installation later, run `./uninstall.sh` from the extracted archive; workspace history in `~/.local/share/loccle-desktop` is preserved.
+
+### Windows x64
+
+Download `loccle-desktop-<version>-windows-x86_64.zip` and its `.sha256` checksum from the [latest Desktop release](https://github.com/digitalmedika/loccle-desktop/releases/latest). Verify the checksum and extract the portable archive in PowerShell:
+
+```powershell
+(Get-FileHash .\loccle-desktop-0.1.0-windows-x86_64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+Get-Content .\loccle-desktop-0.1.0-windows-x86_64.zip.sha256
+Expand-Archive .\loccle-desktop-0.1.0-windows-x86_64.zip -DestinationPath .\loccle-desktop
+cd .\loccle-desktop
+.\loccle-desktop.exe --check-deps
+```
+
+No installer or administrator access is required. Open `loccle-desktop.exe` from the extracted folder to launch the app. Workspace history is saved to `%LOCALAPPDATA%\loccle-desktop\workspace.json`.
+
+### First-time setup
+
+After launching Loccle Desktop, open **Provider settings** (`Ctrl + ,`) in the sidebar to configure your provider ID, API base URL, model, and API key, or choose **Use environment** to load `PROVIDER_BASE_URL`, `PROVIDER_MODEL`, and `PROVIDER_API_KEY` from your environment or `.env`.
+
+For the SDK and CLI, continue to the [Quickstart](/quickstart/) to configure credentials and send your first prompt.

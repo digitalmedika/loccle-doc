@@ -1,8 +1,8 @@
 ---
 title: Loccle Docs
-description: Build AI agents in Rust with the Loccle SDK or work with a coding agent directly in your terminal using the Loccle CLI.
+description: Build AI agents in Rust with the Loccle SDK, work in your terminal with the Loccle CLI, or use the native Loccle Desktop app.
 ---
-Loccle is a Rust toolkit for building and running AI agents. Use the SDK to embed an agent in your app, or start a coding session from your terminal.
+Loccle is a Rust toolkit for building and running AI agents. Use the SDK to embed an agent in your app, start a coding session from your terminal, or open the native Desktop client.
 
 ## Loccle SDK
 
@@ -11,6 +11,10 @@ Loccle is a Rust toolkit for building and running AI agents. Use the SDK to embe
 ## Loccle CLI
 
 [Start a terminal session](/cli/usage/) to explore a codebase, review changes, and run commands with configurable permissions.
+
+## Loccle Desktop
+
+[Install the Desktop app](/installation/#loccle-desktop) on Linux or Windows for chat, image editing, Office documents, motion clips, and coding in a native Rust interface.
 
 ## Get started
 
